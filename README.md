@@ -1,73 +1,130 @@
-# AI Document Chatbot (RAG) — Stage 1
+# AI Document Chatbot (RAG)
 
-Stage 1 includes the project structure, configuration loading, a FastAPI
-health-check API, and a Streamlit frontend that checks the backend connection.
+## Project Overview
 
-## Requirements
+AI Document Chatbot is a Python-based Retrieval-Augmented Generation (RAG) application. It allows users to upload PDF documents, extract their text, generate vector embeddings, store them in FAISS, and retrieve relevant information through similarity search.
 
-- Python 3.11 or 3.12 recommended
-- An OpenAI API key for later stages (Stage 1 does not call OpenAI yet)
+## Technologies Used
 
-## Setup on Windows PowerShell
+- Python
+- FastAPI
+- Streamlit
+- LangChain
+- Sentence Transformers
+- FAISS
+- PyPDF
 
-```powershell
-# Open this folder in VS Code, then run:
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+## Key Features
 
-# If PowerShell blocks activation, run this for the current terminal only:
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\venv\Scripts\Activate.ps1
+- PDF document upload
+- PDF text extraction
+- Automatic text chunking
+- Local embedding generation
+- FAISS vector database
+- Similarity-based document search
+- FastAPI backend
+- Streamlit frontend
+- No OpenAI API key required for local embeddings and retrieval
 
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-
-# Create your local environment file:
-Copy-Item .env.example .env
-# Edit .env and add your OpenAI API key when ready.
-```
-
-## Run the backend
-
-From the project root, in Terminal 1:
-
-```powershell
-python -m uvicorn backend.main:app --reload
-```
-
-Open:
-- http://127.0.0.1:8000/
-- http://127.0.0.1:8000/health
-- http://127.0.0.1:8000/docs
-
-## Run the frontend
-
-From the project root, in Terminal 2:
-
-```powershell
-streamlit run frontend/app.py
-```
-
-Open http://localhost:8501 and click **Check Backend Connection**.
-
-## Project structure
+## Project Structure
 
 ```text
 ai_document_chatbot_stage1/
 ├── backend/
 │   ├── __init__.py
+│   ├── main.py
 │   ├── config.py
-│   └── main.py
+│   ├── document_processor.py
+│   ├── chunk_processor.py
+│   └── vector_store.py
 ├── frontend/
 │   └── app.py
 ├── uploaded_documents/
 ├── vector_db/
+├── .env
 ├── .env.example
 ├── .gitignore
-├── README.md
 └── requirements.txt
 ```
 
-The `uploaded_documents` and `vector_db` folders are placeholders for later stages.
-The real `.env` file is intentionally not included; copy `.env.example` to `.env`
-and keep your API key private.
+## Installation
+
+Create a virtual environment:
+
+```powershell
+py -m venv venv
+```
+
+Activate it:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+## Configuration
+
+Create a `.env` file in the project root:
+
+```env
+BACKEND_URL=http://127.0.0.1:8000
+EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+```
+
+## Run the Backend
+
+```powershell
+python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Backend URL:
+
+http://127.0.0.1:8000
+
+API documentation:
+
+http://127.0.0.1:8000/docs
+
+## Run the Frontend
+
+Open another terminal:
+
+```powershell
+python -m streamlit run frontend/app.py
+```
+
+Frontend URL:
+
+http://localhost:8501
+
+## RAG Workflow
+
+1. Upload a PDF document.
+2. Extract text from the PDF.
+3. Divide text into smaller chunks.
+4. Generate embeddings using Sentence Transformers.
+5. Store embeddings in FAISS.
+6. Submit a question.
+7. Retrieve the most relevant text chunks.
+
+## Future Enhancements
+
+- Ollama-based local LLM integration
+- Conversational chat history
+- OCR for scanned PDFs
+- Multiple-document search
+- User authentication
+- Document management
+
+## Author
+
+**Mandar Hendre**
+
+GitHub: https://github.com/mandar238
+
+LinkedIn: https://www.linkedin.com/in/mandar-hendre-b5747436/
