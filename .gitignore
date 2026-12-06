@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+uploaded_documents/*
+vector_db/*
+.ipynb_checkpoints/
+.vscode/
+.idea/

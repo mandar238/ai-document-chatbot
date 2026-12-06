@@ -1,0 +1,30 @@
+fastapi
+uvicorn[standard]
+
+# LangChain
+langchain
+langchain-community
+langchain-core
+langchain-text-splitters
+
+# Vector database
+faiss-cpu
+
+# Local embeddings
+sentence-transformers
+torch
+transformers
+
+# Ollama integration
+langchain-ollama
+
+# PDF processing
+pypdf
+python-multipart
+
+# Frontend
+streamlit
+requests
+
+# Environment configuration
+python-dotenv
